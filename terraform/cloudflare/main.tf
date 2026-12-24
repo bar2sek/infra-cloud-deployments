@@ -212,3 +212,39 @@ resource "cloudflare_zero_trust_access_policy" "authentik_backchannel_bypass" {
 # Cloudflare API policy restricts automated User API tokens from mutating
 # tenant-level authentication IdPs (1010 auth.forbidden).
 
+# 6. Vanity Redirect: https://aws.bar2sek.com -> AWS IAM Identity Center Portal
+# Uses an RFC 5737 dummy origin IP (192.0.2.1) with Cloudflare proxy enabled so
+# the edge Redirect Rule intercepts every request before any origin connection.
+resource "cloudflare_record" "aws_portal_dns" {
+  zone_id = var.cloudflare_zone_id
+  name    = "aws"
+  content = "192.0.2.1"
+  type    = "A"
+  proxied = true
+}
+
+resource "cloudflare_ruleset" "redirect_rules" {
+  zone_id     = var.cloudflare_zone_id
+  name        = "default"
+  description = "Zone-level HTTP redirect rules"
+  kind        = "zone"
+  phase       = "http_request_dynamic_redirect"
+
+  rules {
+    action      = "redirect"
+    description = "Redirect aws.${var.domain_name} to AWS IAM Identity Center portal"
+    expression  = "(http.host eq \"aws.${var.domain_name}\")"
+    enabled     = true
+
+    action_parameters {
+      from_value {
+        status_code = 302
+        target_url {
+          value = var.aws_sso_portal_url
+        }
+        preserve_query_string = false
+      }
+    }
+  }
+}
+

@@ -68,3 +68,9 @@ variable "entra_tenant_id" {
   description = "Microsoft Entra ID Directory (Tenant) ID"
   default     = ""
 }
+
+variable "aws_sso_portal_url" {
+  type        = string
+  description = "AWS IAM Identity Center access portal URL redirected from aws.<domain_name>"
+  default     = "https://ssoins-72236b1748a45a03.portal.us-east-1.app.aws"
+}
