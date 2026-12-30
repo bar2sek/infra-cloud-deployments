@@ -212,7 +212,24 @@ resource "cloudflare_zero_trust_access_policy" "authentik_backchannel_bypass" {
 # Cloudflare API policy restricts automated User API tokens from mutating
 # tenant-level authentication IdPs (1010 auth.forbidden).
 
-# 6. Vanity Redirect: https://aws.bar2sek.com -> AWS IAM Identity Center Portal
+# 6. Dynamic DNS Record: vpn.bar2sek.com -> UDM-Pro WireGuard Endpoint
+# DNS-only (grey cloud) because Cloudflare's HTTP proxy cannot carry WireGuard UDP.
+# UDM-Pro's built-in Cloudflare DDNS updates the live WAN IP, so Terraform seeds
+# an RFC 5737 placeholder and ignores subsequent `content` drift.
+resource "cloudflare_record" "vpn_dns" {
+  zone_id = var.cloudflare_zone_id
+  name    = "vpn"
+  content = "192.0.2.1"
+  type    = "A"
+  ttl     = 300
+  proxied = false
+
+  lifecycle {
+    ignore_changes = [content]
+  }
+}
+
+# 7. Vanity Redirect: https://aws.bar2sek.com -> AWS IAM Identity Center Portal
 # Uses an RFC 5737 dummy origin IP (192.0.2.1) with Cloudflare proxy enabled so
 # the edge Redirect Rule intercepts every request before any origin connection.
 resource "cloudflare_record" "aws_portal_dns" {
