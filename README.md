@@ -47,16 +47,16 @@ This repository operates strictly on **OpenID Connect (OIDC) Workload Identity F
 │   │   ├── variables.tf            # Input variable definitions
 │   │   ├── outputs.tf              # Resource outputs
 │   │   └── .terraform.lock.hcl     # Pinned provider checksums (tracked)
-│   └── cloudflare/                 # Cloudflare Zero Trust Tunnels, DNS & Access SSO
+│   └── cloudflare/                 # Cloudflare DNS, DDNS, Email Routing & Edge Redirects
 │       ├── providers.tf            # Cloudflare provider & S3 backend with native S3 locking
-│       ├── locals.tf               # Tunnel naming, Access apps & Entra IdP ID
-│       ├── main.tf                 # Zero Trust Tunnels, Ingress routing, DNS, Access SSO
+│       ├── main.tf                 # VPN DDNS record & AWS IAM Identity Center edge redirect
+│       ├── email-routing.tf        # Email Routing rules for AWS account root aliases
 │       ├── variables.tf            # Input variable definitions
-│       ├── outputs.tf              # Tunnel ID & token outputs
+│       ├── outputs.tf              # Hostname outputs
 │       └── .terraform.lock.hcl     # Pinned provider checksums (tracked)
 ├── docs/                           # Automated architecture diagrams & documentation
 │   ├── bedrock-knowledge-base.md   # Archived: retired Bedrock KB design (historical)
-│   ├── cloudflare-access.md        # Access policy model: Entra-only login, enforced MFA, verification
+│   ├── cloudflare-access.md        # Archived: retired Cloudflare Access MFA design (historical)
 │   ├── architecture-aws.svg        # Auto-generated AWS topology
 │   ├── architecture-azure.svg      # Auto-generated Azure topology
 │   └── architecture-cloudflare.svg # Auto-generated Cloudflare topology
@@ -91,11 +91,11 @@ These topology diagrams are **generated on every plan and deployment** by GitHub
 ![Azure Architecture](docs/architecture-azure.png)
 *Vector source:* [`docs/architecture-azure.svg`](docs/architecture-azure.svg)
 
-### 3. Cloudflare Zero Trust & Ingress Routing
+### 3. Cloudflare DNS, DDNS, Email Routing & Edge Redirects
 ![Cloudflare Architecture](docs/architecture-cloudflare.png)
 *Vector source:* [`docs/architecture-cloudflare.svg`](docs/architecture-cloudflare.svg)
 
-**Cloudflare Access** — every tunneled hostname requires a Microsoft Entra ID login with MFA (`amr=mfa`); the email one-time PIN is disabled per app. Policy model, verification probes, and troubleshooting: [docs/cloudflare-access.md](docs/cloudflare-access.md).
+**Cloudflare Tunnel & Zero Trust Access:** retired 2027-01-01 after cutting personal remote access over to UDM-Pro native WireGuard (`vpn.bar2sek.com`). Cloudflare now manages only DNS/DDNS, Email Routing, Let's Encrypt DNS-01 validation, and the `aws.bar2sek.com` edge redirect, with zero public ingress into the homelab. The archived Access policy design is in [docs/cloudflare-access.md](docs/cloudflare-access.md).
 
 
 

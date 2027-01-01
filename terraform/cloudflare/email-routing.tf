@@ -1,5 +1,5 @@
 # ==============================================================================
-# 7. Cloudflare Email Routing Rules (AWS Account Root Aliases)
+# 3. Cloudflare Email Routing Rules (AWS Account Root Aliases)
 # ==============================================================================
 # Forwards per-account AWS root addresses (<alias>@bar2sek.com) into the
 # verified personal inbox (var.destination_email, set via gitignored tfvars /
