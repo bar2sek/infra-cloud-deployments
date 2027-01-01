@@ -1,27 +1,3 @@
-variable "platform" {
-  type        = string
-  description = "Abbreviated platform identifier"
-  default     = "clf"
-}
-
-variable "env" {
-  type        = string
-  description = "Deployment environment"
-  default     = "prod"
-}
-
-variable "region_code" {
-  type        = string
-  description = "Shortened Region Code for Ohio"
-  default     = "use2"
-}
-
-variable "iteration" {
-  type        = string
-  description = "Three character iteration sequence"
-  default     = "001"
-}
-
 variable "domain_name" {
   type        = string
   description = "Primary domain name"
@@ -30,7 +6,7 @@ variable "domain_name" {
 
 variable "destination_email" {
   type        = string
-  description = "Destination inbox email address for forwarding (override in private terraform.tfvars)"
+  description = "Destination inbox email address for Email Routing forwarding (override in private terraform.tfvars)"
   default     = "user@example.com"
 }
 
@@ -48,25 +24,6 @@ variable "cloudflare_account_id" {
 variable "cloudflare_zone_id" {
   type        = string
   description = "Cloudflare DNS Zone ID"
-}
-
-variable "entra_client_id" {
-  type        = string
-  description = "Microsoft Entra ID Application (Client) ID"
-  default     = ""
-}
-
-variable "entra_client_secret" {
-  type        = string
-  description = "Microsoft Entra ID Application Client Secret"
-  sensitive   = true
-  default     = ""
-}
-
-variable "entra_tenant_id" {
-  type        = string
-  description = "Microsoft Entra ID Directory (Tenant) ID"
-  default     = ""
 }
 
 variable "aws_sso_portal_url" {

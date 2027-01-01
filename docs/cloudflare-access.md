@@ -4,12 +4,15 @@ date: 2026-10-19
 tags:
   - cloudflare/zero-trust
   - security/identity
-status: evergreen
+status: archive
 aliases:
   - Cloudflare Access MFA
 ---
 
 # Cloudflare Access: Entra ID Login with Enforced MFA
+
+> [!WARNING] Archived (2027-01-01): decommissioned
+> Legacy Cloudflare Tunnel (`tunnel-clf-homelab-prod-use2-001`), public tunnel CNAMEs, and all Zero Trust Access applications were retired after moving personal remote access to UDM-Pro native WireGuard VPN (`vpn.bar2sek.com`). Kept as a historical record of the Access policy design.
 
 Every homelab hostname published through the Cloudflare Tunnel sits behind a Cloudflare Zero Trust Access application, defined in `terraform/cloudflare/` (`local.access_apps` in `locals.tf`, resources in `main.tf` §4).
 

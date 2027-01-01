@@ -6,6 +6,8 @@ terraform {
       source  = "cloudflare/cloudflare"
       version = "~> 4.0"
     }
+    # Retained for the tunnel-retirement apply so Terraform can destroy
+    # random_id.tunnel_secret from state; safe to remove in a follow-up PR.
     random = {
       source  = "hashicorp/random"
       version = "~> 3.0"

@@ -1,10 +1,9 @@
-output "tunnel_id" {
-  value       = cloudflare_zero_trust_tunnel_cloudflared.homelab_tunnel.id
-  description = "Cloudflare Tunnel ID"
+output "vpn_hostname" {
+  value       = cloudflare_record.vpn_dns.hostname
+  description = "Public DNS-only hostname updated by UDM-Pro DDNS for WireGuard VPN"
 }
 
-output "tunnel_token" {
-  value       = cloudflare_zero_trust_tunnel_cloudflared.homelab_tunnel.tunnel_token
-  description = "Cloudflare Tunnel Token for Kubernetes Deployment Secret"
-  sensitive   = true
+output "aws_portal_hostname" {
+  value       = cloudflare_record.aws_portal_dns.hostname
+  description = "Vanity redirect hostname for AWS IAM Identity Center portal"
 }
